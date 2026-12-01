@@ -43,7 +43,7 @@ def arch_diagram(project, size="compact"):
     nodes = project.architecture_nodes()
     if not nodes:
         return {"nodes": []}
-    per_row = 3 if size == "large" and len(nodes) >= 4 else len(nodes)
+    per_row = 3 if size == "large" and len(nodes) >= 5 else len(nodes)
     placed, edges, width, height = _layout(nodes, per_row)
     return {
         "nodes": placed,

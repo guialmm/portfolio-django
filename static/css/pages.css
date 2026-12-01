@@ -1,0 +1,90 @@
+/* ── Lista de projetos ── */
+.filters { display: flex; flex-wrap: wrap; gap: 4px 6px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 8px; }
+.filters a { padding: 10px 12px; text-decoration: none; color: var(--dim); }
+.filters a:hover { color: var(--text); }
+.filters a[aria-current] { color: var(--text); box-shadow: inset 0 -1px 0 var(--accent); }
+
+.ptable { width: 100%; border-collapse: collapse; }
+.ptable td { border-bottom: 1px solid var(--line); padding: 20px 16px 20px 0; vertical-align: baseline; }
+.ptable td:first-child { width: 72px; }
+.ptable-title { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; text-decoration: none; margin-right: 10px; }
+.ptable-title:hover { color: var(--accent); }
+.ptable .tag, .ptable .tag-muted { margin-right: 6px; }
+.ptable-desc { color: var(--dim); font-size: 0.95rem; margin-top: 6px; max-width: 64ch; }
+.ptable-stack { width: 30%; text-align: right; padding-right: 0 !important; }
+.empty { padding: 48px 0; color: var(--dim); }
+@media (max-width: 720px) {
+  .ptable, .ptable tbody, .ptable tr, .ptable td { display: block; width: auto; }
+  .ptable tr { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .ptable td { border: 0; padding: 0; }
+  .ptable td:first-child { width: auto; margin-bottom: 4px; }
+  .ptable-stack { text-align: left; margin-top: 8px; }
+}
+
+/* ── Estudo de caso ── */
+.case-head h1 { font-size: var(--step-5); }
+.case-meta { margin-top: 32px; display: grid; gap: 16px; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.shot { margin: 0; min-width: 0; }
+.shot--lead { grid-column: 1 / -1; }
+.shot .media-el { width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg-2); }
+.shot figcaption { margin-top: 10px; }
+.shot-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shot-open:hover .media-el { border-color: var(--dim); }
+
+.case-system { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start;
+  margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 32px; }
+.case-system .metrics { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+.case-system .metrics dd { font-size: var(--step-2); }
+.case-system .arch-wrap { border-top: 0; padding: 0; }
+
+.case-body { margin-top: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px;
+  border-top: 1px solid var(--line); padding-top: 32px; }
+.case-body h2 { font-size: var(--step--1); font-weight: 500; color: var(--dim); letter-spacing: 0.01em; }
+.prose p { max-width: 64ch; margin-bottom: 1.1em; font-size: var(--step-1); line-height: 1.55; }
+
+.case-nav { display: flex; justify-content: space-between; gap: 24px; margin-top: clamp(64px, 10vw, 120px);
+  border-top: 1px solid var(--line); padding-top: 24px; }
+.case-nav a { display: grid; gap: 4px; text-decoration: none; font-size: var(--step-0); padding-block: 6px; }
+.case-nav a:hover { color: var(--accent); }
+.case-nav .next { text-align: right; margin-left: auto; }
+
+.lightbox { max-width: min(1400px, 94vw); padding: 0; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.lightbox::backdrop { background: oklch(10% 0.01 50 / 0.86); }
+.lightbox img { max-height: 82vh; width: auto; margin: 0 auto; }
+.lightbox p { padding: 10px 16px 14px; }
+.lightbox form { position: absolute; top: 10px; right: 10px; }
+.lightbox-close { background: var(--bg); }
+
+@media (max-width: 860px) {
+  .gallery { grid-template-columns: 1fr; }
+  .case-system, .case-body { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* ── Stack ── */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 40px; }
+.skills section { border-top: 1px solid var(--line); padding: 20px 0 28px; }
+.skills h2 { font: 500 var(--step--1) var(--mono); color: var(--accent); margin-bottom: 14px; letter-spacing: 0.01em; }
+.skills li { padding: 6px 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 50%, transparent); }
+
+/* ── Contato ── */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); }
+.contact-links li a { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.contact-links li:last-child a { border-bottom: 1px solid var(--line); }
+.contact-links span:first-child { font-family: var(--mono); font-size: var(--step--1); color: var(--dim); }
+.contact-links a:hover span:last-child { color: var(--accent); }
+.form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label { font-family: var(--mono); font-size: var(--step--1); color: var(--dim); }
+.field input, .field textarea {
+  width: 100%; background: var(--bg-2); border: 1px solid var(--line); padding: 12px 14px; min-height: 46px;
+  transition: border-color 0.2s var(--ease); resize: vertical;
+}
+.field input:hover, .field textarea:hover { border-color: var(--dim); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.field input::placeholder, .field textarea::placeholder { color: var(--dim); opacity: 0.8; }
+.field-error { font-family: var(--mono); font-size: var(--step--1); color: var(--accent); }
+.field [aria-invalid="true"] { border-color: var(--accent); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }

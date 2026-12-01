@@ -28,26 +28,32 @@ def home(request):
 
 def project_list(request):
     category = request.GET.get("cat", "")
-    projects = Project.objects.all()
-    if category:
-        projects = projects.filter(category=category)
-
-    categories = Project.CATEGORY_CHOICES
+    all_projects = Project.objects.all()
+    used = set(all_projects.values_list("category", flat=True))
+    categories = [(c, label) for c, label in Project.CATEGORY_CHOICES if c in used]
+    projects = all_projects.filter(category=category) if category else all_projects
+    projects = sorted(projects, key=lambda p: (not p.is_featured, -(p.year or 0), p.order))
 
     return render(request, "portfolio/project_list.html", {
         "projects": projects,
         "categories": categories,
         "active_cat": category,
+        "total": all_projects.count(),
     })
 
 
 def project_detail(request, slug):
-    project = get_object_or_404(Project, slug=slug)
-    all_projects = Project.objects.all()
+    project = get_object_or_404(Project.objects.prefetch_related("media"), slug=slug)
+    ordered = list(Project.objects.values_list("slug", "title"))
+    idx = [s for s, _ in ordered].index(project.slug)
+    prev_project = ordered[idx - 1] if idx > 0 else None
+    next_project = ordered[idx + 1] if idx + 1 < len(ordered) else None
 
     return render(request, "portfolio/project_detail.html", {
         "project": project,
-        "all_projects": all_projects,
+        "media": project.visible_media(),
+        "prev_project": {"slug": prev_project[0], "title": prev_project[1]} if prev_project else None,
+        "next_project": {"slug": next_project[0], "title": next_project[1]} if next_project else None,
     })
 
 

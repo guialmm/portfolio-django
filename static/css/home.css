@@ -74,7 +74,7 @@
 .arch-label { display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-bottom: 10px; }
 .arch-label output { color: var(--accent); text-align: right; min-height: 1.6em; }
 .arch { width: 100%; height: auto; overflow: visible; }
-.arch--large .arch { max-width: 560px; margin-inline: auto; }
+.arch--large .arch { max-width: 640px; }
 .arch-node { cursor: pointer; outline: none; }
 .arch-node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1; transition: stroke 0.2s var(--ease); }
 .arch-node text { font: 11px var(--mono); fill: var(--dim); transition: fill 0.2s var(--ease); }
