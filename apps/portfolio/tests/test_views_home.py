@@ -109,3 +109,8 @@ class ShaderMobileTests(TestCase):
     def test_touch_screens_do_not_move_the_focus(self):
         # no toque, pointermove pula para o dedo a cada rolagem; só mouse move o foco
         self.assertIn("(pointer: fine)", self._js())
+
+    def test_hero_description_has_no_huawei(self):
+        html = self.client.get("/").content.decode()
+        intro = html[html.index('<div class="hero-intro">'):]
+        self.assertNotIn("Huawei", intro[:intro.index("</p>")])
