@@ -47,7 +47,7 @@ class ProjectHelpersTests(TestCase):
         self.assertEqual(self.p.visible_media(), [])
 
     def test_visible_media_keeps_existing_file(self):
-        m = ProjectMedia.objects.create(project=self.p, kind="image", path="css/styles.css")
+        m = ProjectMedia.objects.create(project=self.p, kind="image", path="css/base.css")
         self.assertEqual(self.p.visible_media(), [m])
 
     def test_new_fields_defaults(self):

@@ -33,7 +33,7 @@ class ProjectAdminMediaTests(TestCase):
 
     def test_existing_media_file_no_warning(self):
         url = reverse("admin:portfolio_project_change", args=[self.p.pk])
-        r = self.client.post(url, self._payload("css/styles.css"), follow=True)
+        r = self.client.post(url, self._payload("css/base.css"), follow=True)
         self.assertEqual(ProjectMedia.objects.count(), 1)
         self.assertNotContains(r, "Arquivo não encontrado")
 
