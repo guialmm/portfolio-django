@@ -109,3 +109,26 @@ class CopyEmailTests(TestCase):
         html = self.client.get("/contato/").content.decode()
         self.assertRegex(html, r"<button[^>]*data-copy=\"[^\"]+\"[^>]*hidden")
         self.assertIn("mailto:guialmctt@gmail.com", html)
+
+
+class PanelVideoTests(TestCase):
+    """Todo vídeo de painel na home precisa tocar: antes só o primeiro tinha autoplay
+    e o do Vitrine ficava parado no poster, sem controles."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("sync_portfolio", stdout=open("/dev/null", "w"))
+
+    def test_every_panel_video_plays_in_view_with_controls_fallback(self):
+        html = self.client.get("/").content.decode()
+        videos = re.findall(r"<video[^>]*>", html)
+        self.assertGreaterEqual(len(videos), 2)
+        for tag in videos:
+            self.assertIn("data-inview", tag)
+            self.assertIn(" controls", tag)  # sem JS ou com menos movimento, dá para tocar
+            self.assertNotIn(" autoplay", tag)
+
+    def test_js_plays_on_intersection(self):
+        js = (Path(settings.BASE_DIR) / "static" / "js" / "main.js").read_text()
+        self.assertIn("video[data-inview]", js)
+        self.assertIn("prefers-reduced-motion", js)

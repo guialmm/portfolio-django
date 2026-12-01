@@ -19,7 +19,7 @@
   </div>
   <div class="panel-vis{% if not p.shown_media %} panel-vis--diagram{% endif %}">
     {% if p.shown_media %}
-      <div class="panel-media">{% with media=p.shown_media.0 autoplay=forloop.first %}{% include "portfolio/_media.html" %}{% endwith %}</div>
+      <div class="panel-media">{% with media=p.shown_media.0 inview=True %}{% include "portfolio/_media.html" %}{% endwith %}</div>
       {% arch_diagram p %}
     {% else %}
       {% arch_diagram p size="large" %}

@@ -47,9 +47,10 @@ class HomeViewTests(TestCase):
         self.assertIn('class="guialm"', html)
         self.assertIn("cliente", html)
 
-    def test_only_first_panel_video_autoplays(self):
+    def test_no_panel_video_autoplays_on_load(self):
+        # nenhum vídeo baixa e toca de cara: o main.js toca só o que está na tela
         html = self.client.get("/").content.decode()
-        self.assertEqual(html.count(" autoplay"), 1)
+        self.assertEqual(html.count(" autoplay"), 0)
 
     def test_shader_and_diagram_scripts(self):
         html = self.client.get("/").content.decode()

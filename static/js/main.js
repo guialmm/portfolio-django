@@ -52,3 +52,27 @@
     });
   });
 })();
+
+// ── Vídeos dos painéis: tocam (mudos, em loop) quando entram na tela e pausam quando saem ──
+// O HTML vem com controls: sem JS, ou com prefers-reduced-motion, a pessoa dá play quando quiser.
+(function () {
+  const videos = document.querySelectorAll('video[data-inview]');
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      const v = entry.target;
+      if (entry.isIntersecting) {
+        const p = v.play();
+        if (p && p.catch) p.catch(function () { v.controls = true; });
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  videos.forEach(function (v) {
+    v.muted = true;
+    v.controls = false;
+    obs.observe(v);
+  });
+})();
