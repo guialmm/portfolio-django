@@ -94,3 +94,18 @@ class HeroCopyTests(TestCase):
         import re
         words = len(re.sub(r"<[^>]+>", "", p).split())
         self.assertLessEqual(words, 25, words)
+
+
+class ShaderMobileTests(TestCase):
+    def _js(self):
+        from pathlib import Path
+        from django.conf import settings
+        return (Path(settings.BASE_DIR) / "static" / "js" / "topo.js").read_text()
+
+    def test_noise_hash_does_not_use_sine(self):
+        # fract(sin(x)*43758) perde precisão em GPU de celular e o ruído vira blocos
+        self.assertNotIn("sin(dot(", self._js())
+
+    def test_touch_screens_do_not_move_the_focus(self):
+        # no toque, pointermove pula para o dedo a cada rolagem; só mouse move o foco
+        self.assertIn("(pointer: fine)", self._js())
