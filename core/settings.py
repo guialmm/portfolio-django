@@ -17,6 +17,11 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=_DEFAULT_ALLOWED_HOSTS) or _DE
 if ALLOWED_HOSTS == [""]:
     ALLOWED_HOSTS = _DEFAULT_ALLOWED_HOSTS
 
+# Domínio próprio: sempre aceito, mesmo se ALLOWED_HOSTS vier sobrescrito por env var.
+CUSTOM_DOMAINS = ["guialm.dev", "www.guialm.dev"]
+ALLOWED_HOSTS = list(ALLOWED_HOSTS) + [d for d in CUSTOM_DOMAINS if d not in ALLOWED_HOSTS]
+CSRF_TRUSTED_ORIGINS = [f"https://{d}" for d in CUSTOM_DOMAINS]
+
 # Render/Railway terminam TLS no proxy e repassam por HTTP com esse header —
 # sem isso o Django acha que a requisição é insegura e quebra o CSRF check
 # em qualquer POST (login do admin, formulário de contato).
