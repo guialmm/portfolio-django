@@ -55,3 +55,9 @@ class HomeViewTests(TestCase):
         html = self.client.get("/").content.decode()
         self.assertIn("js/topo.js", html)
         self.assertIn("js/arch.js", html)
+
+
+class HomeTitleTests(TestCase):
+    def test_tab_title_is_just_the_name(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn("<title>Guilherme Almeida</title>", html)
