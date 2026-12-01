@@ -59,3 +59,24 @@ def arch_diagram(project, size="compact"):
 @register.inclusion_tag("portfolio/_metrics.html")
 def metrics(project):
     return {"items": project.metric_items()}
+
+
+_asset_versions = {}
+
+
+@register.simple_tag
+def asset(path):
+    """URL estática com ?v=<hash do conteúdo>, para o navegador baixar de novo após cada deploy."""
+    import hashlib
+
+    from django.contrib.staticfiles import finders
+    from django.templatetags.static import static
+
+    url = static(path)
+    if path not in _asset_versions:
+        found = finders.find(path)
+        if not found:
+            return url
+        with open(found, "rb") as f:
+            _asset_versions[path] = hashlib.md5(f.read()).hexdigest()[:10]
+    return f"{url}?v={_asset_versions[path]}"

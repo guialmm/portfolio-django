@@ -2,7 +2,7 @@
 {% load static portfolio_tags %}
 {% block title %}{{ project.title }} — Guilherme Almeida{% endblock %}
 {% block meta_description %}{{ project.description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}"><link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% asset 'css/home.css' %}"><link rel="stylesheet" href="{% asset 'css/pages.css' %}">{% endblock %}
 
 {% block content %}
 <article>
@@ -73,6 +73,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/arch.js' %}" defer></script>
-<script src="{% static 'js/lightbox.js' %}" defer></script>
+<script src="{% asset 'js/arch.js' %}" defer></script>
+<script src="{% asset 'js/lightbox.js' %}" defer></script>
 {% endblock %}

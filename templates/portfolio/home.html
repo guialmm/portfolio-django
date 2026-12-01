@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static portfolio_tags %}
 {% block title %}Guilherme Almeida{% endblock %}
 {% block body_class %}page-home{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% asset 'css/home.css' %}">{% endblock %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-name">
@@ -82,6 +82,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/topo.js' %}" defer></script>
-<script src="{% static 'js/arch.js' %}" defer></script>
+<script src="{% asset 'js/topo.js' %}" defer></script>
+<script src="{% asset 'js/arch.js' %}" defer></script>
 {% endblock %}

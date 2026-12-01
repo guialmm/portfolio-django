@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static portfolio_tags %}
 {% block title %}Projetos — Guilherme Almeida{% endblock %}
 {% block meta_description %}Todos os projetos de Guilherme Almeida: agentes de IA, back-end, web e visão computacional.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}"><link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% asset 'css/home.css' %}"><link rel="stylesheet" href="{% asset 'css/pages.css' %}">{% endblock %}
 
 {% block content %}
 <header class="wrap page-head">
