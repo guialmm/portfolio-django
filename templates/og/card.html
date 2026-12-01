@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("{{ static_root }}/fonts/SchibstedGrotesk-Variable.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "IBM Plex Mono"; src: url("{{ static_root }}/fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: oklch(20.9% 0.010 53); color: oklch(96% 0.009 78); font-family: "Schibsted Grotesk", sans-serif;
+  display: grid; grid-template-columns: {% if image %}1fr 520px{% else %}1fr{% endif %}; }
+.txt { padding: 64px 64px 56px; display: flex; flex-direction: column; border-right: {% if image %}1px solid oklch(33.4% 0.012 62){% else %}0{% endif %}; }
+.kicker { font: 20px "IBM Plex Mono", monospace; color: oklch(67.1% 0.134 42); }
+h1 { margin-top: auto; font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; font-size: {{ title_size }}px; }
+h1 span { display: block; font-weight: 400; color: oklch(72.3% 0.018 70); }
+p.desc { margin-top: 26px; font-size: 26px; line-height: 1.35; color: oklch(72.3% 0.018 70); max-width: {% if image %}30ch{% else %}44ch{% endif %}; }
+.foot { margin-top: 40px; display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid oklch(33.4% 0.012 62); padding-top: 18px; font: 20px "IBM Plex Mono", monospace; color: oklch(72.3% 0.018 70); }
+.foot b { font: 800 30px "Schibsted Grotesk"; letter-spacing: -0.04em; color: oklch(96% 0.009 78); }
+.foot b i { font-style: normal; color: oklch(67.1% 0.134 42); }
+.vis { background: oklch(24.8% 0.011 61); display: grid; place-items: center; padding: 40px; }
+.vis img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid oklch(33.4% 0.012 62); }
+</style></head>
+<body>
+  <div class="txt">
+    <p class="kicker">{{ kicker }}</p>
+    <h1>{% if subtitle %}{{ title }}<span>{{ subtitle }}</span>{% else %}{{ title }}{% endif %}</h1>
+    {% if desc %}<p class="desc">{{ desc }}</p>{% endif %}
+    <p class="foot"><b>g<i>.</i></b><span>guialm.dev</span></p>
+  </div>
+  {% if image %}<div class="vis"><img src="{{ static_root }}/{{ image }}" alt=""></div>{% endif %}
+</body></html>

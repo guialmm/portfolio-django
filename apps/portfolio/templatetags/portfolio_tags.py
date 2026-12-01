@@ -80,3 +80,13 @@ def asset(path):
         with open(found, "rb") as f:
             _asset_versions[path] = hashlib.md5(f.read()).hexdigest()[:10]
     return f"{url}?v={_asset_versions[path]}"
+
+
+@register.simple_tag(takes_context=True)
+def og_image(context, slug=None):
+    """URL absoluta do card 1200×630 do projeto (static/img/og/<slug>.png), ou o card padrão."""
+    from django.contrib.staticfiles import finders
+    from django.templatetags.static import static
+
+    name = f"img/og/{slug}.png" if slug and finders.find(f"img/og/{slug}.png") else "img/og/default.png"
+    return context["request"].build_absolute_uri(static(name))

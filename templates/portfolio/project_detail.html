@@ -2,6 +2,9 @@
 {% load static portfolio_tags %}
 {% block title %}{{ project.title }} — Guilherme Almeida{% endblock %}
 {% block meta_description %}{{ project.description }}{% endblock %}
+{% block og_title %}{{ project.title }} — Guilherme Almeida{% endblock %}
+{% block og_description %}{{ project.description }}{% endblock %}
+{% block og_image %}{% og_image project.slug %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% asset 'css/home.css' %}"><link rel="stylesheet" href="{% asset 'css/pages.css' %}">{% endblock %}
 
 {% block content %}
@@ -12,7 +15,7 @@
       {{ project.year|default:"" }} · {{ project.get_category_display|lower }}
       {% if project.org == "guialm" %} · <span class="guialm">guialm<i>.</i></span>{% elif project.org == "inatel" %} · INATEL{% endif %}
     </p>
-    <h1>{{ project.title }}</h1>
+    <h1 style="view-transition-name: t-{{ project.slug }}">{{ project.title }}</h1>
     <p>{{ project.description }}</p>
     <div class="case-meta">
       <p class="case-actions">
