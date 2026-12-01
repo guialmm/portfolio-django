@@ -96,7 +96,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # O Render/WhiteNoise não se importa com esse nível extra — mapeiam
 # STATIC_URL pro conteúdo de STATIC_ROOT do mesmo jeito.
 STATIC_ROOT = BASE_DIR / "staticfiles" / "static"
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+# Armazenamento simples (o padrão do Django): o build da Vercel roda o collectstatic num passo
+# separado da function Python, então um manifest de nomes com hash poderia não chegar até ela.
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"

@@ -1,6 +1,6 @@
 {% if nodes %}<figure class="arch-wrap arch--{{ size }}">
   <figcaption class="arch-label"><span>arquitetura</span><output id="{{ uid }}-tip" aria-live="polite">{{ first_detail }}</output></figcaption>
-  <svg class="arch" data-arch data-tip="{{ uid }}-tip" viewBox="0 0 {{ width }} {{ height }}" role="group" aria-label="Diagrama de arquitetura">
+  <svg class="arch" style="--arch-w: {{ width }}px" data-arch data-tip="{{ uid }}-tip" viewBox="0 0 {{ width }} {{ height }}" role="group" aria-label="Diagrama de arquitetura">
     {% for e in edges %}<path class="arch-edge" d="{{ e.d }}"/>{% endfor %}
     {% for e in edges %}<path class="arch-flow" data-path="{{ e.i }}" d="{{ e.d }}"/>{% endfor %}
     {% for n in nodes %}<g class="arch-node" data-reach="{{ n.i }}" data-detail="{{ n.detail|default:n.label }}" tabindex="0" aria-label="{{ n.label }}{% if n.detail %}: {{ n.detail }}{% endif %}"><rect x="{{ n.x }}" y="{{ n.y }}" width="100" height="40"/><text x="{{ n.cx }}" y="{{ n.cy }}" text-anchor="middle">{{ n.label }}</text></g>{% endfor %}

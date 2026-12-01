@@ -128,4 +128,8 @@
   .xp-item { grid-template-columns: 1fr; gap: 8px; }
   .row { grid-template-columns: 48px minmax(0, 1fr); }
   .row-meta { grid-column: 2; justify-content: flex-start; text-align: left; }
+  /* no celular o diagrama fica no tamanho natural (texto legível) e rola dentro da figura */
+  .arch-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .arch { min-width: calc(var(--arch-w) * 0.95); }
+  .arch-label { position: sticky; left: 0; }
 }

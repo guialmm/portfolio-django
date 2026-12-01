@@ -1,7 +1,11 @@
+import logging
+
 from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.db import models
 from django.utils.text import slugify
+
+logger = logging.getLogger(__name__)
 
 
 class Project(models.Model):
@@ -84,7 +88,13 @@ class Project(models.Model):
         """Mídias em ordem cujo arquivo existe em static/ (um caminho inexistente quebraria o {% static %})."""
         if not self.pk:
             return []
-        return [m for m in self.media.all() if m.file_exists()]
+        shown = []
+        for m in self.media.all():
+            if m.file_exists():
+                shown.append(m)
+            else:
+                logger.warning("Mídia de %s escondida: arquivo não encontrado em static/: %s", self.slug, m.path)
+        return shown
 
     def has_showcase(self):
         return bool(self.architecture_nodes() or self.visible_media())
