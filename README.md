@@ -47,8 +47,9 @@ cp .env.example .env
 # 4. Aplicar migrations
 python manage.py migrate
 
-# 5. Popular banco com dados iniciais
-python manage.py loaddata apps/portfolio/fixtures/initial_data.json
+# 5. Popular o banco com o conteúdo de apps/portfolio/content.py
+#    (pode rodar quantas vezes quiser: atualiza sem duplicar; --prune apaga o que saiu do content.py)
+python manage.py sync_portfolio --prune
 
 # 6. Criar superusuário para o admin
 python manage.py createsuperuser
@@ -101,15 +102,18 @@ ALLOWED_HOSTS=seudominio.com   # opcional — já inclui .vercel.app e .onrender
 ```
 
 Vercel: `vercel.json` + `build_files.sh` cuidam do build (instala dependências e
-roda `collectstatic`); migrations e `loaddata` do fixture precisam rodar uma vez
-manualmente contra o banco (não tem processo de start persistente pra rodar isso
+roda `collectstatic`); migrations e o `sync_portfolio` precisam rodar
+manualmente contra o banco a cada mudança de modelo ou de conteúdo (não tem processo de start persistente pra rodar isso
 a cada deploy, diferente do Render):
 
 ```bash
 DATABASE_URL=... SECRET_KEY=... python manage.py migrate
-DATABASE_URL=... SECRET_KEY=... python manage.py loaddata apps/portfolio/fixtures/initial_data.json
+DATABASE_URL=... SECRET_KEY=... python manage.py sync_portfolio --prune
 DATABASE_URL=... SECRET_KEY=... python manage.py createsuperuser
 ```
+
+Vídeos e prints dos projetos são arquivos estáticos em `static/media/projects/<slug>/`
+(a Vercel não guarda uploads): versione o arquivo e informe o caminho no admin ou no `content.py`.
 
 ### Limitações
 

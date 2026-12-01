@@ -7,7 +7,8 @@ from django.utils.text import slugify
 class Project(models.Model):
     CATEGORY_CHOICES = [
         ("ai", "IA / ML"),
-        ("web", "Web"),
+        ("backend", "Back-end"),
+        ("web", "Web e mobile"),
         ("cli", "CLI / Desktop"),
         ("other", "Outro"),
     ]
