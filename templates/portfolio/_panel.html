@@ -7,7 +7,7 @@
       {% if p.org == "guialm" %}<span class="guialm">guialm<i>.</i></span>{% endif %}
       {% if p.badge %}<span class="tag-muted">{{ p.badge }}</span>{% endif %}
     </p>
-    <h3 id="p-{{ p.slug }}"><a href="{% url 'project_detail' p.slug %}">{{ p.title }}</a></h3>
+    <h3 id="p-{{ p.slug }}" style="view-transition-name: t-{{ p.slug }}"><a href="{% url 'project_detail' p.slug %}">{{ p.title }}</a></h3>
     <p class="panel-desc">{{ p.description }}</p>
     {% metrics p %}
     <p class="panel-links mono">

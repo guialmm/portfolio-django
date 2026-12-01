@@ -28,3 +28,27 @@
     }
   });
 })();
+
+// ── Copiar e-mail (o botão só aparece se a Clipboard API existir; o mailto fica sempre) ──
+(function () {
+  if (!navigator.clipboard || !window.isSecureContext) return;
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    const label = btn.textContent;
+    const status = btn.parentElement.querySelector('[data-copy-status]');
+    let timer;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+        btn.textContent = 'Copiado!';
+        btn.classList.add('is-done');
+        if (status) status.textContent = 'E-mail copiado.';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove('is-done');
+          if (status) status.textContent = '';
+        }, 1800);
+      });
+    });
+  });
+})();

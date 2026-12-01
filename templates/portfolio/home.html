@@ -39,7 +39,7 @@
       <li>
         <a class="row" href="{% url 'project_detail' p.slug %}">
           <span class="row-year mono">{{ p.year|default:"" }}</span>
-          <span class="row-main"><span class="row-title">{{ p.title }}</span><span class="row-desc">{{ p.description }}</span></span>
+          <span class="row-main"><span class="row-title" style="view-transition-name: t-{{ p.slug }}">{{ p.title }}</span><span class="row-desc">{{ p.description }}</span></span>
           <span class="row-meta mono">{% if p.badge %}<span class="tag-muted">{{ p.badge }}</span>{% endif %}{% if p.status == "in_progress" %}<span class="tag-muted">em desenvolvimento</span>{% endif %}<span class="dim">{{ p.get_stack_list|slice:":3"|join:" · " }}</span></span>
         </a>
       </li>
@@ -74,6 +74,7 @@
     <p class="dim">Respondo e-mail em até um dia.</p>
     <p class="contact-actions">
       <a class="btn btn-solid" href="mailto:guialmctt@gmail.com">guialmctt@gmail.com</a>
+      <button class="btn copy" type="button" data-copy="guialmctt@gmail.com" hidden>Copiar e-mail</button><span class="visually-hidden" aria-live="polite" data-copy-status></span>
       <a class="btn" href="{% url 'contact' %}">Formulário de contato</a>
       <a class="btn" href="{% asset 'cv/guilherme-almeida-curriculo.pdf' %}">Currículo (PDF)</a>
     </p>

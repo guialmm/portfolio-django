@@ -18,6 +18,17 @@
   font-display: swap;
 }
 
+/* Fallback com as métricas da Schibsted (largura média, ascendente, descendente):
+   enquanto a fonte carrega, o texto em Arial ocupa o mesmo espaço e nada pula na troca. */
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 104.25%;
+  ascent-override: 93.68%;
+  descent-override: 24.73%;
+  line-gap-override: 0%;
+}
+
 /* ── Tokens ──
    Tirados da marca Guialm: grafite #1C1714, off-white #F5F1EB e o ferrugem do ponto (#B85C38),
    clareado para #D9774F para ter contraste de texto (≥ 5:1 nos dois fundos). */
@@ -29,7 +40,7 @@
   --dim: oklch(72.3% 0.018 70);
   --accent: oklch(67.1% 0.134 42);
 
-  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Schibsted Grotesk", "Schibsted Fallback", ui-sans-serif, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0, 1);
 
@@ -65,6 +76,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.05; text-wrap: balance; overflow-wrap
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--bg); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -72,6 +84,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* ── Utilitários ── */
 .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
 .mono { font-family: var(--mono); font-size: var(--step--1); letter-spacing: 0.01em; }
+/* anos, datas e métricas alinham em coluna */
+.mono, .metrics dd, time { font-variant-numeric: tabular-nums; }
 .dim { color: var(--dim); }
 .accent { color: var(--accent); }
 .visually-hidden {
@@ -109,6 +123,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn:hover { border-color: var(--text); }
 .btn-solid { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+.btn.copy.is-done { border-color: var(--accent); color: var(--accent); }
 
 /* ── Barra ── */
 .nav {
@@ -161,6 +176,20 @@ main { display: block; min-height: 70vh; }
 .notfound .code { font-family: var(--mono); color: var(--accent); }
 .notfound h1 { font-size: var(--step-4); font-weight: 800; margin: 12px 0 20px; }
 
+/* ── Transição entre páginas (View Transitions entre documentos, Chrome 126+ e Safari 18.2+) ──
+   A barra fica parada, a página troca com um fade curto e o título do projeto viaja da
+   lista até a página dele (view-transition-name: t-<slug> nos dois lados). */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }
+/* o título nomeado ocupa só a largura do texto, para a escala da transição ser a do texto */
+.panel h3, .row-title, .ptable-title, .case-head h1 { width: fit-content; max-width: 100%; }
+.ptable-title { display: inline-block; }
+::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: 0.16s ease-in both vt-out; }
+::view-transition-new(root) { animation: 0.26s 0.06s var(--ease) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
 /* ── Revelação (só com JS) ── */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -173,4 +202,7 @@ main { display: block; min-height: 70vh; }
     scroll-behavior: auto !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
 }

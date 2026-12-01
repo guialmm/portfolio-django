@@ -27,7 +27,7 @@
       <tr>
         <td class="mono dim">{{ p.year|default:"" }}</td>
         <td>
-          <a class="ptable-title" href="{% url 'project_detail' p.slug %}">{{ p.title }}</a>
+          <a class="ptable-title" style="view-transition-name: t-{{ p.slug }}" href="{% url 'project_detail' p.slug %}">{{ p.title }}</a>
           {% if p.is_featured %}<span class="tag">destaque</span>{% endif %}
           {% if p.badge %}<span class="tag-muted">{{ p.badge }}</span>{% endif %}
           {% if p.status == "in_progress" %}<span class="tag-muted">em desenvolvimento</span>{% endif %}

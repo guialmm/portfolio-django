@@ -1,3 +1,4 @@
+from functools import lru_cache
 import logging
 
 from django.contrib.staticfiles import finders
@@ -100,6 +101,22 @@ class Project(models.Model):
         return bool(self.architecture_nodes() or self.visible_media())
 
 
+@lru_cache(maxsize=256)
+def _image_size(path):
+    if not path:
+        return None
+    found = finders.find(path)
+    if not found:
+        return None
+    try:
+        from PIL import Image
+
+        with Image.open(found) as im:
+            return im.size
+    except Exception:
+        return None
+
+
 class ProjectMedia(models.Model):
     KIND_CHOICES = [("video", "Vídeo"), ("image", "Imagem")]
 
@@ -118,6 +135,12 @@ class ProjectMedia(models.Model):
 
     def __str__(self):
         return f"{self.project} — {self.path}"
+
+    def dimensions(self):
+        """(largura, altura) da imagem, ou do poster no caso de vídeo; None se não achar.
+
+        Vai no HTML como width/height para o navegador reservar o espaço antes de carregar."""
+        return _image_size(self.poster if self.kind == "video" else self.path)
 
     def file_exists(self):
         try:
