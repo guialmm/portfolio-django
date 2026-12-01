@@ -1,3 +1,5 @@
+from django.contrib.staticfiles import finders
+from django.contrib.staticfiles.storage import staticfiles_storage
 from django.db import models
 from django.utils.text import slugify
 
@@ -13,6 +15,12 @@ class Project(models.Model):
         ("completed", "Concluído"),
         ("in_progress", "Em desenvolvimento"),
     ]
+    ORG_CHOICES = [
+        ("guialm", "Guialm Software"),
+        ("inatel", "INATEL"),
+        ("pessoal", "Pessoal"),
+    ]
+    MAX_METRICS = 3
 
     short_code = models.CharField(max_length=6, help_text="Ex: DG, PF, TF")
     title = models.CharField(max_length=200)
@@ -29,6 +37,17 @@ class Project(models.Model):
     is_featured = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    year = models.PositiveSmallIntegerField(null=True, blank=True)
+    org = models.CharField(max_length=20, choices=ORG_CHOICES, default="guialm")
+    badge = models.CharField(max_length=40, blank=True, help_text="Etiqueta curta: cliente, em equipe, código privado")
+    metrics = models.JSONField(
+        default=list, blank=True,
+        help_text='Lista de até 3 itens: [{"label": "latência/resposta", "value": "~1,3 s"}]',
+    )
+    architecture = models.JSONField(
+        default=list, blank=True,
+        help_text='Blocos do diagrama, em ordem: [{"label": "FastAPI", "detail": "tool calls"}]',
+    )
 
     class Meta:
         ordering = ["order", "-created_at"]
@@ -43,6 +62,81 @@ class Project(models.Model):
 
     def get_stack_list(self):
         return [tag.strip() for tag in self.stack_tags.split(",") if tag.strip()]
+
+    def architecture_nodes(self):
+        """Blocos válidos do diagrama; qualquer coisa malformada vinda do admin vira lista vazia."""
+        if not isinstance(self.architecture, list):
+            return []
+        nodes = [n for n in self.architecture if isinstance(n, dict) and isinstance(n.get("label"), str) and n["label"]]
+        return nodes if len(nodes) == len(self.architecture) else []
+
+    def metric_items(self):
+        if not isinstance(self.metrics, list):
+            return []
+        items = [
+            m for m in self.metrics
+            if isinstance(m, dict) and str(m.get("label", "")).strip() and str(m.get("value", "")).strip()
+        ]
+        return items[: self.MAX_METRICS]
+
+    def visible_media(self):
+        """Mídias em ordem cujo arquivo existe em static/ (um caminho inexistente quebraria o {% static %})."""
+        if not self.pk:
+            return []
+        return [m for m in self.media.all() if m.file_exists()]
+
+    def has_showcase(self):
+        return bool(self.architecture_nodes() or self.visible_media())
+
+
+class ProjectMedia(models.Model):
+    KIND_CHOICES = [("video", "Vídeo"), ("image", "Imagem")]
+
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="media")
+    kind = models.CharField(max_length=10, choices=KIND_CHOICES, default="image")
+    path = models.CharField(max_length=255, help_text="Caminho dentro de static/, ex.: media/projects/navalha/demo.mp4")
+    poster = models.CharField(max_length=255, blank=True, help_text="Só vídeo: imagem de capa, caminho dentro de static/")
+    caption = models.CharField(max_length=200, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+        unique_together = ("project", "path")
+        verbose_name = "mídia"
+        verbose_name_plural = "mídias"
+
+    def __str__(self):
+        return f"{self.project} — {self.path}"
+
+    def file_exists(self):
+        try:
+            if finders.find(self.path):
+                return True
+            return bool(staticfiles_storage.exists(self.path))
+        except Exception:
+            return False
+
+
+class Experience(models.Model):
+    org = models.CharField(max_length=120)
+    role = models.CharField(max_length=160)
+    start = models.DateField()
+    end = models.DateField(null=True, blank=True, help_text="Vazio = atual")
+    summary = models.TextField()
+    order = models.PositiveIntegerField(default=0)
+    projects = models.ManyToManyField(Project, blank=True, related_name="experiences")
+
+    class Meta:
+        ordering = ["order", "-start"]
+        verbose_name = "experiência"
+        verbose_name_plural = "experiências"
+
+    def __str__(self):
+        return f"{self.role} · {self.org}"
+
+    @property
+    def is_current(self):
+        return self.end is None
 
 
 class Skill(models.Model):
