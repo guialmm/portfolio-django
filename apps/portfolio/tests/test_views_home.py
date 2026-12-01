@@ -76,3 +76,11 @@ class ShaderColorsTests(TestCase):
         from django.conf import settings
         js = (Path(settings.BASE_DIR) / "static" / "js" / "topo.js").read_text()
         self.assertNotIn("getComputedStyle", js)
+
+    def test_topo_js_remeasures_when_canvas_size_changes(self):
+        # o canvas pode mudar de tamanho depois que o script roda (CSS chegando depois);
+        # sem remedir, o shader fica com resolução errada e esticado
+        from pathlib import Path
+        from django.conf import settings
+        js = (Path(settings.BASE_DIR) / "static" / "js" / "topo.js").read_text()
+        self.assertIn("new ResizeObserver", js)

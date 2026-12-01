@@ -106,7 +106,11 @@
 
   resize();
   draw(performance.now());
-  window.addEventListener('resize', function () { resize(); if (still) draw(performance.now()); });
+  // Remede sempre que o tamanho do canvas mudar, não só a janela: se o CSS chegar depois
+  // deste script, o canvas muda de tamanho sem disparar 'resize' e o desenho ficaria esticado.
+  const onResize = function () { resize(); if (still) draw(performance.now()); };
+  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(canvas);
+  else window.addEventListener('resize', onResize);
   if (still) return;
 
   window.addEventListener('pointermove', function (e) {
