@@ -58,20 +58,12 @@ def project_detail(request, slug):
 
 
 def stack(request):
-    active_cat = request.GET.get("cat", "")
-    skills = Skill.objects.all()
-    if active_cat:
-        skills = skills.filter(category=active_cat)
-
-    categories = Skill.CATEGORY_CHOICES
-    skill_count = Skill.objects.count()
-
-    return render(request, "portfolio/stack.html", {
-        "skills": skills,
-        "categories": categories,
-        "active_cat": active_cat,
-        "skill_count": skill_count,
-    })
+    skills = list(Skill.objects.all())
+    groups = [
+        (label, [s for s in skills if s.category == value])
+        for value, label in Skill.CATEGORY_CHOICES
+    ]
+    return render(request, "portfolio/stack.html", {"groups": [(l, items) for l, items in groups if items]})
 
 
 def contact(request):

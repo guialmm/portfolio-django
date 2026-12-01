@@ -9,8 +9,8 @@ class ContactForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "Seu nome", "autocomplete": "name"}),
             "email": forms.EmailInput(attrs={"placeholder": "seu@email.com", "autocomplete": "email"}),
-            "subject": forms.TextInput(attrs={"placeholder": "Assunto"}),
-            "body": forms.Textarea(attrs={"placeholder": "Sua mensagem...", "rows": 6}),
+            "subject": forms.TextInput(attrs={"placeholder": "Estágio, vaga, projeto…", "autocomplete": "off"}),
+            "body": forms.Textarea(attrs={"placeholder": "Sua mensagem", "rows": 6}),
         }
         labels = {
             "name": "Nome",
