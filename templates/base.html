@@ -1,85 +1,77 @@
-{% load static %}
-<!doctype html>
-<html lang="pt-BR" data-theme="dark">
+{% load static %}<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="{% block meta_description %}Guilherme Almeida — Engenharia de Software, INATEL. IA, Visão Computacional e Backend.{% endblock %}" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}Guilherme Almeida — back-end Python e IA aplicada em produção. Engenharia de Software no INATEL, Guialm Software.{% endblock %}">
+  <meta name="theme-color" content="#1C1714">
   <title>{% block title %}Guilherme Almeida{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="preload" href="{% static 'fonts/SchibstedGrotesk-Variable.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/IBMPlexMono-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
-<body>
-  <div class="bg-decor" aria-hidden="true"></div>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <nav class="nav" role="navigation">
-    <div class="container nav-inner">
-      <a href="{% url 'home' %}" class="nav-brand">
-        <span class="nav-mark">GA</span>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="{% url 'home' %}" class="nav-brand" aria-label="Guilherme Almeida, início">
         <span>Guilherme Almeida</span>
-        <span class="nav-brand-sub">· Software Engineer</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="{% url 'project_list' %}" {% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %}class="active"{% endif %}>Projetos</a></li>
-        <li><a href="{% url 'stack' %}" {% if request.resolver_match.url_name == 'stack' %}class="active"{% endif %}>Stack</a></li>
-        <li><a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contato</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
-        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="{% url 'project_list' %}">Projetos</a>
+        <a href="{% url 'home' %}#experiencia">Experiência</a>
+        <a href="{% url 'stack' %}">Stack</a>
+        <a href="{% url 'contact' %}">Contato</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="app">
+  <main id="conteudo">
     {% if messages %}
-      <div class="container messages-wrap">
-        {% for message in messages %}
-          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
+      <div class="wrap messages" role="status">
+        {% for message in messages %}<p class="alert">{{ message }}</p>{% endfor %}
       </div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
 
   <footer class="footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-name">Guilherme Almeida</div>
-          <div class="footer-brand-desc">Estudante de Engenharia de Software no INATEL, focado em IA, Visão Computacional e Backend.</div>
+        <div>
+          <div class="gmark" aria-hidden="true">g<i>.</i></div>
+          <p>Guilherme Almeida · back-end Python e IA aplicada. Projetos atuais pela Guialm Software.</p>
         </div>
-        <div class="footer-col">
-          <h4>Navegação</h4>
-          <a href="{% url 'project_list' %}">Projetos</a>
-          <a href="{% url 'stack' %}">Stack</a>
-          <a href="{% url 'contact' %}">Contato</a>
+        <div>
+          <h3>Site</h3>
+          <ul>
+            <li><a href="{% url 'project_list' %}">Projetos</a></li>
+            <li><a href="{% url 'stack' %}">Stack</a></li>
+            <li><a href="{% url 'contact' %}">Contato</a></li>
+          </ul>
         </div>
-        <div class="footer-col">
-          <h4>Projetos</h4>
-          <a href="https://github.com/guialmm/DrowsyGuard" target="_blank" rel="noopener">DrowsyGuard</a>
-          <a href="https://github.com/guialmm/pomoflow" target="_blank" rel="noopener">Pomoflow</a>
-          <a href="https://github.com/guialmm/taskflow" target="_blank" rel="noopener">TaskFlow</a>
-        </div>
-        <div class="footer-col">
-          <h4>Links</h4>
-          <a href="https://github.com/guialmm" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/guilherme-almeida2/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:guialm211004@gmail.com">E-mail</a>
+        <div>
+          <h3>Links</h3>
+          <ul>
+            <li><a href="https://github.com/guialmm" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/guilherme-almeida2/" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="{% static 'cv/guilherme-almeida-curriculo.pdf' %}">Currículo (PDF)</a></li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 Guilherme Almeida · INATEL</span>
-        <span>Feito com <a href="https://www.djangoproject.com" target="_blank" rel="noopener">Django</a></span>
+        <span>© {% now "Y" %} Guilherme Almeida · Santa Rita do Sapucaí, MG</span>
+        <span>Django, CSS e um shader escritos à mão</span>
       </div>
     </div>
   </footer>
 
-  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

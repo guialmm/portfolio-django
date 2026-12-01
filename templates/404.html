@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Página não encontrada — Guilherme Almeida{% endblock %}
+
+{% block content %}
+<section class="wrap notfound">
+  <p class="code mono">404</p>
+  <h1>Página não encontrada</h1>
+  <p class="dim">O endereço pode ter mudado. Os projetos estão todos na lista.</p>
+  <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-solid" href="{% url 'home' %}">Ir para o início</a>
+    <a class="btn" href="{% url 'project_list' %}">Ver projetos</a>
+  </p>
+</section>
+{% endblock %}

@@ -1,39 +1,11 @@
-// ── Theme toggle ──
-(function () {
-  const html = document.documentElement;
-  const btn = document.getElementById('themeToggle');
-  const sunIcon = document.getElementById('icon-sun');
-  const moonIcon = document.getElementById('icon-moon');
-
-  const saved = localStorage.getItem('theme') || 'dark';
-  applyTheme(saved);
-
-  if (btn) {
-    btn.addEventListener('click', function () {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      localStorage.setItem('theme', next);
-    });
-  }
-
-  function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    if (!sunIcon || !moonIcon) return;
-    if (theme === 'dark') {
-      sunIcon.style.display = 'block';
-      moonIcon.style.display = 'none';
-    } else {
-      sunIcon.style.display = 'none';
-      moonIcon.style.display = 'block';
-    }
-  }
-})();
-
-// ── Reveal on scroll ──
+// ── Revelação ao rolar (o conteúdo já é visível sem JS: ver .js .reveal no base.css) ──
 (function () {
   const items = document.querySelectorAll('.reveal');
   if (!items.length) return;
-
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
   const obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -42,21 +14,17 @@
       }
     });
   }, { threshold: 0.08 });
-
-  items.forEach(function (el, i) {
-    el.style.transitionDelay = (i * 60) + 'ms';
-    obs.observe(el);
-  });
+  items.forEach(function (el) { obs.observe(el); });
 })();
 
-// ── Active nav link ──
+// ── Link ativo na barra ──
 (function () {
-  const links = document.querySelectorAll('.nav-links a');
   const path = window.location.pathname;
-  links.forEach(function (link) {
+  document.querySelectorAll('.nav-links a').forEach(function (link) {
     const href = link.getAttribute('href');
-    if (href && href !== '/' && path.startsWith(href)) {
+    if (href && href !== '/' && !href.includes('#') && path.startsWith(href)) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 })();
