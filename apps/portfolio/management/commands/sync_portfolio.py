@@ -13,9 +13,17 @@ class Command(BaseCommand):
             "--prune", action="store_true",
             help="Apaga projetos, experiências e skills que não estão em content.py.",
         )
+        parser.add_argument(
+            "--if-empty", action="store_true",
+            help="Só carrega se ainda não houver experiências no banco (primeiro deploy). "
+                 "Usado no build da Vercel para não sobrescrever o que for editado no admin.",
+        )
 
     @transaction.atomic
-    def handle(self, *args, prune=False, **options):
+    def handle(self, *args, prune=False, if_empty=False, **options):
+        if if_empty and Experience.objects.exists():
+            self.stdout.write("conteúdo já carregado; nada a fazer (--if-empty)")
+            return
         media_count = 0
         for data in content.PROJECTS:
             data = dict(data)

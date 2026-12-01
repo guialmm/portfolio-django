@@ -63,3 +63,18 @@ class SyncTests(TestCase):
         run()
         featured = list(Project.objects.filter(is_featured=True).values_list("slug", flat=True))
         self.assertEqual(featured, ["navalha", "loja-lince", "sexto-homem", "vitrine", "eyeguideai", "sonar", "carteira"])
+
+
+class SyncIfEmptyTests(TestCase):
+    def test_if_empty_loads_when_no_experience(self):
+        run("--prune", "--if-empty")
+        self.assertEqual(Project.objects.count(), len(content.PROJECTS))
+
+    def test_if_empty_skips_when_content_already_loaded(self):
+        run()
+        nav = Project.objects.get(slug="navalha")
+        nav.description = "editado no admin"
+        nav.save()
+        run("--prune", "--if-empty")
+        nav.refresh_from_db()
+        self.assertEqual(nav.description, "editado no admin")
