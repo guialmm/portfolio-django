@@ -35,5 +35,13 @@ class MiscPagesTests(TestCase):
 
     def test_contact_links(self):
         html = self.client.get("/contato/").content.decode()
-        self.assertIn("mailto:guialm211004@gmail.com", html)
+        self.assertIn("mailto:guialmctt@gmail.com", html)
         self.assertIn("cv/guilherme-almeida-curriculo.pdf", html)
+
+
+class ContactEmailTests(TestCase):
+    def test_site_shows_new_email_only(self):
+        for url in ["/", "/contato/"]:
+            html = self.client.get(url).content.decode()
+            self.assertIn("mailto:guialmctt@gmail.com", html, url)
+            self.assertNotIn("guialm211004", html, url)
