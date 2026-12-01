@@ -28,3 +28,9 @@ class AssetTagTests(SimpleTestCase):
             text = path.read_text()
             for ext in ("css/", "js/"):
                 self.assertNotIn("{% static '" + ext, text, f"{path.name} usa static em vez de asset")
+
+    def test_cv_links_are_versioned(self):
+        from pathlib import Path
+        from django.conf import settings
+        for path in (Path(settings.BASE_DIR) / "templates").rglob("*.html"):
+            self.assertNotIn("{% static 'cv/", path.read_text(), path.name)
