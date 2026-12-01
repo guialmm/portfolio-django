@@ -65,22 +65,17 @@
   const u = {};
   ['r', 't', 'm', 'bg', 'ink', 'acc'].forEach(function (name) { u[name] = gl.getUniformLocation(prog, name); });
 
-  // Cores vêm dos tokens CSS, para o shader nunca divergir da paleta.
-  function cssColor(varName) {
-    const probe = document.createElement('i');
-    probe.style.color = 'var(' + varName + ')';
-    probe.style.display = 'none';
-    document.body.appendChild(probe);
-    const c = document.createElement('canvas').getContext('2d');
-    c.fillStyle = getComputedStyle(probe).color;
-    probe.remove();
-    c.fillRect(0, 0, 1, 1);
-    const px = c.getImageData(0, 0, 1, 1).data;
-    return [px[0] / 255, px[1] / 255, px[2] / 255];
+  // Cores vêm do próprio <canvas> (data-bg, data-ink, data-accent), iguais aos tokens do base.css.
+  // Não lemos as variáveis CSS aqui: num refresh com cache frio o CSS pode ainda não ter sido
+  // aplicado quando este script roda, e var(--bg) viraria preto, deixando o shader todo preto.
+  function hex(value, fallback) {
+    const m = /^#([0-9a-f]{6})$/i.exec(value || '') || /^#([0-9a-f]{6})$/i.exec(fallback);
+    const n = parseInt(m[1], 16);
+    return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
   }
-  gl.uniform3fv(u.bg, cssColor('--bg'));
-  gl.uniform3fv(u.ink, cssColor('--dim'));
-  gl.uniform3fv(u.acc, cssColor('--accent'));
+  gl.uniform3fv(u.bg, hex(canvas.dataset.bg, '#1C1714'));
+  gl.uniform3fv(u.ink, hex(canvas.dataset.ink, '#ADA49A'));
+  gl.uniform3fv(u.acc, hex(canvas.dataset.accent, '#D9774F'));
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);

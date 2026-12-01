@@ -61,3 +61,18 @@ class HomeTitleTests(TestCase):
     def test_tab_title_is_just_the_name(self):
         html = self.client.get("/").content.decode()
         self.assertIn("<title>Guilherme Almeida</title>", html)
+
+
+class ShaderColorsTests(TestCase):
+    def test_canvas_carries_its_own_colors(self):
+        # o shader não pode depender do CSS já estar carregado (senão sai preto no refresh)
+        html = self.client.get("/").content.decode()
+        canvas = html[html.index("<canvas"):html.index("</canvas>")]
+        for attr in ['data-bg="#1C1714"', 'data-ink="#ADA49A"', 'data-accent="#D9774F"']:
+            self.assertIn(attr, canvas)
+
+    def test_topo_js_does_not_read_css_variables(self):
+        from pathlib import Path
+        from django.conf import settings
+        js = (Path(settings.BASE_DIR) / "static" / "js" / "topo.js").read_text()
+        self.assertNotIn("getComputedStyle", js)
