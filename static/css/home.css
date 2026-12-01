@@ -57,11 +57,12 @@
 .panel-links { margin-top: auto; padding-top: 24px; display: flex; gap: 18px; flex-wrap: wrap; }
 .panel-links a, .panel-links span { padding-block: 8px; }
 
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 24px;
+/* flex, não grade fixa: um valor longo ("idempotentes") pega a largura que precisa e quebra de linha */
+.metrics { display: flex; flex-wrap: wrap; gap: 16px 32px;
   border-top: 1px solid var(--line); padding-top: 18px; margin: 0; }
-.metrics div { min-width: 0; }
+.metrics div { flex: 1 1 auto; max-width: 100%; }
 .metrics dt { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); }
-.metrics dd { margin: 4px 0 0; font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.metrics dd { overflow-wrap: anywhere; margin: 4px 0 0; font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 
 .panel-vis { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; }
 .panel-media { position: relative; min-height: 260px; background: var(--bg); overflow: hidden; }

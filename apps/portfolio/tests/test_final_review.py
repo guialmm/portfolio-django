@@ -51,3 +51,13 @@ class DeployConfigTests(SimpleTestCase):
             text = (ROOT / name).read_text()
             self.assertNotIn("initial_data.json", text, name)
             self.assertIn("sync_portfolio", text, name)
+
+
+class MetricsLayoutCssTests(SimpleTestCase):
+    def test_metrics_wrap_instead_of_fixed_columns(self):
+        # valores longos ("idempotentes", "Testcontainers + k6") invadiam a coluna vizinha
+        css = (ROOT / "static" / "css" / "home.css").read_text()
+        rule = css[css.index(".metrics {"):]
+        rule = rule[: rule.index("}")]
+        self.assertIn("flex-wrap: wrap", rule)
+        self.assertNotIn("grid-template-columns", rule)

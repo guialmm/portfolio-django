@@ -36,7 +36,7 @@
 
 .case-system { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start;
   margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); padding-top: 32px; }
-.case-system .metrics { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+.case-system .metrics { flex-direction: column; border-top: 0; padding-top: 0; }
 .case-system .metrics dd { font-size: var(--step-2); }
 .case-system .arch-wrap { border-top: 0; padding: 0; }
 
