@@ -1,0 +1,57 @@
+from django.core.management import call_command
+from django.test import TestCase
+
+from apps.portfolio.models import Project, ProjectMedia
+
+
+class HomeViewTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("sync_portfolio", stdout=open("/dev/null", "w"))
+
+    def test_ok_and_sections(self):
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        html = r.content.decode()
+        for s in ['id="trabalho"', 'id="experiencia"', 'id="contato"', "Navalha", "Huawei",
+                  "/static/cv/guilherme-almeida-curriculo.pdf"]:
+            self.assertIn(s, html, s)
+
+    def test_featured_order_and_archive(self):
+        r = self.client.get("/")
+        self.assertEqual([p.slug for p in r.context["featured"]][:2], ["navalha", "loja-lince"])
+        self.assertIn("olist-ecommerce-analytics", [p.slug for p in r.context["archive"]])
+
+    def test_featured_without_showcase_goes_to_archive(self):
+        p = Project.objects.create(short_code="Z", title="Zeta", slug="zeta", description="x",
+                                   stack_tags="x", is_featured=True)
+        r = self.client.get("/")
+        self.assertNotIn(p, r.context["featured"])
+        self.assertIn(p, r.context["archive"])
+
+    def test_missing_media_file_does_not_break_page(self):
+        nav = Project.objects.get(slug="navalha")
+        ProjectMedia.objects.create(project=nav, kind="image", path="media/projects/navalha/sumiu.webp", order=0)
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn("sumiu.webp", r.content.decode())
+
+    def test_hero_text_present_without_js(self):
+        html = self.client.get("/").content.decode()
+        self.assertNotIn('style="opacity:0', html.replace(" ", ""))
+        self.assertIn("Guilherme", html)
+        self.assertIn('aria-hidden="true"', html[html.index("<canvas"):html.index("<canvas") + 120])
+
+    def test_guialm_badge_and_client_badge(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn('class="guialm"', html)
+        self.assertIn("cliente", html)
+
+    def test_only_first_panel_video_autoplays(self):
+        html = self.client.get("/").content.decode()
+        self.assertEqual(html.count(" autoplay"), 1)
+
+    def test_shader_and_diagram_scripts(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn("js/topo.js", html)
+        self.assertIn("js/arch.js", html)

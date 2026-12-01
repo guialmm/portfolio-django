@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Guilherme Almeida — back-end Python e IA em produção{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-name">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="coords mono">22°15′S 45°42′O · Santa Rita do Sapucaí, MG</p>
+    <h1 id="hero-name"><span class="ln"><span>Guilherme</span></span><span class="ln"><span>Almeida</span></span></h1>
+    <div class="hero-intro">
+      <p>Back-end Python e <strong>IA que roda em produção</strong>: um agente de voz que agenda horários, uma newsletter que sai sozinha toda manhã e uma loja que aceita pagamento com Stripe. Engenharia de Software no INATEL, ex-estagiário na Huawei, artigo publicado. Procurando estágio ou vaga júnior.</p>
+      <p class="hero-cta mono">
+        <a class="link-under" href="https://github.com/guialmm" rel="noopener">github ↗</a>
+        <a class="link-under" href="https://www.linkedin.com/in/guilherme-almeida2/" rel="noopener">linkedin ↗</a>
+        <a class="link-under" href="{% static 'cv/guilherme-almeida-curriculo.pdf' %}">currículo.pdf</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="trabalho" class="work" aria-labelledby="trabalho-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="trabalho-h">Trabalho selecionado</h2><span>{{ featured|length|stringformat:"02d" }} projetos</span></div>
+  </div>
+  <div class="wrap stack">
+    {% for p in featured %}{% include "portfolio/_panel.html" %}{% endfor %}
+  </div>
+</section>
+
+{% if archive %}
+<section class="archive" aria-labelledby="arquivo-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="arquivo-h">Arquivo</h2><a class="mono link-under" href="{% url 'project_list' %}">todos os projetos →</a></div>
+    <ol class="rows">
+      {% for p in archive %}
+      <li>
+        <a class="row" href="{% url 'project_detail' p.slug %}">
+          <span class="row-year mono">{{ p.year|default:"" }}</span>
+          <span class="row-main"><span class="row-title">{{ p.title }}</span><span class="row-desc">{{ p.description }}</span></span>
+          <span class="row-meta mono">{% if p.badge %}<span class="tag-muted">{{ p.badge }}</span>{% endif %}{% if p.status == "in_progress" %}<span class="tag-muted">em desenvolvimento</span>{% endif %}<span class="dim">{{ p.get_stack_list|slice:":3"|join:" · " }}</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section id="experiencia" class="xp" aria-labelledby="xp-h">
+  <div class="wrap xp-grid">
+    <h2 id="xp-h" class="mono">Experiência</h2>
+    <ol>
+      {% for e in experiences %}
+      <li class="xp-item">
+        <p class="xp-when mono">{{ e.start|date:"M/Y"|lower }} — {% if e.is_current %}hoje{% else %}{{ e.end|date:"M/Y"|lower }}{% endif %}</p>
+        <div>
+          <h3>{{ e.org }}</h3>
+          <p class="xp-role">{{ e.role }}</p>
+          <p class="xp-sum">{{ e.summary }}</p>
+          {% if e.projects.all %}<p class="xp-projects mono">{% for p in e.projects.all %}<a class="link-under" href="{% url 'project_detail' p.slug %}">{{ p.title }}</a>{% endfor %}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="contato" class="contact-cta" aria-labelledby="contato-h">
+  <div class="wrap">
+    <h2 id="contato-h">Procurando estágio ou vaga júnior em back-end e IA.</h2>
+    <p class="dim">Respondo e-mail em até um dia.</p>
+    <p class="contact-actions">
+      <a class="btn btn-solid" href="mailto:guialm211004@gmail.com">guialm211004@gmail.com</a>
+      <a class="btn" href="{% url 'contact' %}">Formulário de contato</a>
+      <a class="btn" href="{% static 'cv/guilherme-almeida-curriculo.pdf' %}">Currículo (PDF)</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/topo.js' %}" defer></script>
+<script src="{% static 'js/arch.js' %}" defer></script>
+{% endblock %}

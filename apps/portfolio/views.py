@@ -1,16 +1,28 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .models import Project, Skill
+from .models import Experience, Project, Skill
 from .forms import ContactForm
 
 
-def hub(request):
-    project_count = Project.objects.count()
-    skills_preview = Skill.objects.filter(category="lang").order_by("order")[:6]
+def _with_media(projects):
+    """Calcula as mídias visíveis uma vez por projeto (cada checagem olha o disco/manifest)."""
+    for p in projects:
+        p.shown_media = p.visible_media()
+    return projects
 
-    return render(request, "portfolio/hub.html", {
-        "project_count": project_count,
-        "skills_preview": skills_preview,
+
+def home(request):
+    projects = _with_media(list(Project.objects.prefetch_related("media")))
+    featured = [p for p in projects if p.is_featured and (p.shown_media or p.architecture_nodes())]
+    featured_ids = {p.pk for p in featured}
+    archive = sorted(
+        (p for p in projects if p.pk not in featured_ids),
+        key=lambda p: (-(p.year or 0), p.order),
+    )
+    return render(request, "portfolio/home.html", {
+        "featured": featured,
+        "archive": archive,
+        "experiences": Experience.objects.prefetch_related("projects"),
     })
 
 

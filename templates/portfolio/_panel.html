@@ -1,0 +1,28 @@
+{% load portfolio_tags %}
+<article class="panel" aria-labelledby="p-{{ p.slug }}">
+  <div class="panel-txt">
+    <p class="panel-idx">
+      <span class="accent">{{ forloop.counter|stringformat:"02d" }}</span>
+      <span class="dim">— {{ p.year|default:"" }} · {{ p.get_category_display|lower }}</span>
+      {% if p.org == "guialm" %}<span class="guialm">guialm<i>.</i></span>{% endif %}
+      {% if p.badge %}<span class="tag-muted">{{ p.badge }}</span>{% endif %}
+    </p>
+    <h3 id="p-{{ p.slug }}"><a href="{% url 'project_detail' p.slug %}">{{ p.title }}</a></h3>
+    <p class="panel-desc">{{ p.description }}</p>
+    {% metrics p %}
+    <p class="panel-links mono">
+      <a class="link-under" href="{% url 'project_detail' p.slug %}">ver projeto →</a>
+      {% if p.live_url %}<a class="link-under" href="{{ p.live_url }}" rel="noopener">demo ↗</a>{% endif %}
+      {% if p.github_url %}<a class="link-under" href="{{ p.github_url }}" rel="noopener">código ↗</a>{% elif p.org == "guialm" and p.badge == "cliente" %}<span class="dim">código privado</span>{% endif %}
+      {% if p.paper_url %}<a class="link-under" href="{{ p.paper_url }}" rel="noopener">artigo ↗</a>{% endif %}
+    </p>
+  </div>
+  <div class="panel-vis{% if not p.shown_media %} panel-vis--diagram{% endif %}">
+    {% if p.shown_media %}
+      <div class="panel-media">{% with media=p.shown_media.0 autoplay=forloop.first %}{% include "portfolio/_media.html" %}{% endwith %}</div>
+      {% arch_diagram p %}
+    {% else %}
+      {% arch_diagram p size="large" %}
+    {% endif %}
+  </div>
+</article>
