@@ -84,3 +84,13 @@ class ShaderColorsTests(TestCase):
         from django.conf import settings
         js = (Path(settings.BASE_DIR) / "static" / "js" / "topo.js").read_text()
         self.assertIn("new ResizeObserver", js)
+
+
+class HeroCopyTests(TestCase):
+    def test_hero_description_is_short(self):
+        html = self.client.get("/").content.decode()
+        intro = html[html.index('<div class="hero-intro">'):]
+        p = intro[intro.index("<p>") + 3:intro.index("</p>")]
+        import re
+        words = len(re.sub(r"<[^>]+>", "", p).split())
+        self.assertLessEqual(words, 25, words)
