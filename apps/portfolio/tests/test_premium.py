@@ -132,3 +132,15 @@ class PanelVideoTests(TestCase):
         js = (Path(settings.BASE_DIR) / "static" / "js" / "main.js").read_text()
         self.assertIn("video[data-inview]", js)
         self.assertIn("prefers-reduced-motion", js)
+
+
+class PanelMediaRatioTests(TestCase):
+    """A caixa da mídia no painel da home é 16:9 e mostra o print inteiro:
+    antes esticava até a altura do painel (quase quadrada) e cortava o print."""
+
+    def test_panel_media_is_16_9_and_not_cropped(self):
+        home = css("home.css")
+        rule = re.search(r"\.panel-media \{([^}]*)\}", home).group(1)
+        self.assertIn("aspect-ratio: 16 / 9", rule)
+        el = re.search(r"\.panel-media \.media-el \{([^}]*)\}", home).group(1)
+        self.assertIn("object-fit: contain", el)
