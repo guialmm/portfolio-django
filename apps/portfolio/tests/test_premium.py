@@ -144,3 +144,20 @@ class PanelMediaRatioTests(TestCase):
         self.assertIn("aspect-ratio: 16 / 9", rule)
         el = re.search(r"\.panel-media \.media-el \{([^}]*)\}", home).group(1)
         self.assertIn("object-fit: contain", el)
+
+
+class BarePanelTests(TestCase):
+    """Painel com print e sem diagrama (Loja Lince) não sobra espaço vazio embaixo da imagem."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("sync_portfolio", stdout=open("/dev/null", "w"))
+
+    def test_panel_without_diagram_is_marked_and_shrinks(self):
+        html = self.client.get("/").content.decode()
+        bare = re.findall(r'<article class="panel panel--bare" aria-labelledby="p-([\w-]+)"', html)
+        self.assertIn("loja-lince", bare)
+        for p in Project.objects.filter(slug__in=bare):
+            self.assertFalse(p.architecture_nodes())
+        rule = re.search(r"\.panel--bare \{([^}]*)\}", css("home.css")).group(1)
+        self.assertIn("min-height: 0", rule)

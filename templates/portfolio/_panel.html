@@ -1,5 +1,5 @@
 {% load portfolio_tags %}
-<article class="panel" aria-labelledby="p-{{ p.slug }}">
+<article class="panel{% if p.shown_media and not p.architecture_nodes %} panel--bare{% endif %}" aria-labelledby="p-{{ p.slug }}">
   <div class="panel-txt">
     <p class="panel-idx">
       <span class="accent">{{ forloop.counter|stringformat:"02d" }}</span>
