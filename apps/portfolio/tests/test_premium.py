@@ -147,17 +147,20 @@ class PanelMediaRatioTests(TestCase):
 
 
 class BarePanelTests(TestCase):
-    """Painel com print e sem diagrama (Loja Lince) não sobra espaço vazio embaixo da imagem."""
+    """Painel com print e sem diagrama (Loja Lince): imagem centralizada, mesma altura dos outros painéis
+    (mais baixo, o painel sticky anterior vaza por baixo dele)."""
 
     @classmethod
     def setUpTestData(cls):
         call_command("sync_portfolio", stdout=open("/dev/null", "w"))
 
-    def test_panel_without_diagram_is_marked_and_shrinks(self):
+    def test_panel_without_diagram_is_marked_and_keeps_height(self):
         html = self.client.get("/").content.decode()
         bare = re.findall(r'<article class="panel panel--bare" aria-labelledby="p-([\w-]+)"', html)
         self.assertIn("loja-lince", bare)
         for p in Project.objects.filter(slug__in=bare):
             self.assertFalse(p.architecture_nodes())
-        rule = re.search(r"\.panel--bare \{([^}]*)\}", css("home.css")).group(1)
-        self.assertIn("min-height: 0", rule)
+        home = css("home.css")
+        self.assertIsNone(re.search(r"\.panel--bare \{[^}]*min-height", home))
+        vis = re.search(r"\.panel--bare \.panel-vis \{([^}]*)\}", home).group(1)
+        self.assertIn("align-content: center", vis)

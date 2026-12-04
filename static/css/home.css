@@ -72,8 +72,7 @@
 .panel-media { position: relative; aspect-ratio: 16 / 9; background: var(--bg); overflow: hidden; }
 .panel-media .media-el { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .panel-vis > .arch-wrap { display: flex; flex-direction: column; justify-content: center; }
-/* só o print, sem diagrama: o painel acompanha a altura da imagem em vez de sobrar espaço vazio embaixo */
-.panel--bare { min-height: 0; }
+/* só o print, sem diagrama: mantém a altura dos outros painéis (senão o painel sticky de trás aparece embaixo) e centraliza a imagem */
 .panel--bare .panel-vis { grid-template-rows: auto; align-content: center; }
 .panel-vis--diagram { grid-template-rows: 1fr; align-content: center; padding: clamp(16px, 3vw, 40px); }
 
