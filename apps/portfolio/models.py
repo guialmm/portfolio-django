@@ -206,3 +206,20 @@ class Message(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.subject}"
+
+
+class PageView(models.Model):
+    """Visualizações por página por dia. Não guarda IP, cookie nem nada do visitante."""
+
+    path = models.CharField("página", max_length=255)
+    day = models.DateField("dia")
+    count = models.PositiveIntegerField("visualizações", default=0)
+
+    class Meta:
+        verbose_name = "visualização"
+        verbose_name_plural = "visualizações"
+        ordering = ["-day", "-count"]
+        constraints = [models.UniqueConstraint(fields=["path", "day"], name="pageview_path_day")]
+
+    def __str__(self):
+        return f"{self.path} em {self.day}: {self.count}"

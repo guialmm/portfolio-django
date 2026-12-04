@@ -1,0 +1,18 @@
+{% extends "admin/change_list.html" %}
+{% block content %}
+<div class="module" style="margin-bottom:24px">
+  <table style="width:100%">
+    <thead><tr>{% for key, label, n in totals %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody><tr>{% for key, label, n in totals %}<td style="font-size:1.6rem;font-weight:600" data-total="{{ key }}">{{ n }}</td>{% endfor %}</tr></tbody>
+  </table>
+</div>
+{% if top_pages %}
+<div class="module" style="margin-bottom:24px">
+  <h2>Páginas mais vistas (últimos 30 dias)</h2>
+  <table style="width:100%">
+    <tbody>{% for row in top_pages %}<tr><td><a href="{{ row.path }}" target="_blank" rel="noopener">{{ row.path }}</a></td><td style="text-align:right">{{ row.n }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

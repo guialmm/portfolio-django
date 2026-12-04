@@ -10,6 +10,11 @@ python manage.py collectstatic --noinput
 if [ -n "$DATABASE_URL" ]; then
   python manage.py migrate --noinput
   python manage.py sync_portfolio --prune --if-empty
+  # Acesso ao /admin: com DJANGO_SUPERUSER_USERNAME/EMAIL/PASSWORD na Vercel, cria o
+  # superusuário uma vez (se já existir, o comando falha e o build segue).
+  if [ -n "$DJANGO_SUPERUSER_PASSWORD" ]; then
+    python manage.py createsuperuser --noinput || echo "superusuário já existe"
+  fi
 else
   echo "DATABASE_URL não definido no build: pulando migrate e sync_portfolio"
 fi
